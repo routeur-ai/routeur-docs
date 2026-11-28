@@ -36,7 +36,7 @@ An object with `data` — one embedding per input, in the order the inputs were 
 Embedding models are not part of the per-workspace model catalogue you activate for chat — that catalogue drives the auto-router, and an embedding model is never a routing candidate. They are resolved from routeur.ai's own embeddings catalogue instead, so they work without being activated:
 
 | Provider | Models |
-|---|---|
+| --- | --- |
 | `openai` | `text-embedding-3-small`, `text-embedding-3-large`, `text-embedding-ada-002` |
 | `google` | `gemini-embedding-001`, `text-embedding-004` |
 | `mistral` | `mistral-embed` |
