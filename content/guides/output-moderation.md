@@ -66,7 +66,7 @@ routeur.ai ships eight managed output categories, matched in-process against
 curated word-lists. See [presets](/guides/presets) for the full table.
 
 | Category | Severity |
-|---|---|
+| --- | --- |
 | `hate` | high |
 | `sexual` | high |
 | `sexual_minors` | high |

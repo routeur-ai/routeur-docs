@@ -32,7 +32,7 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### Cloud & infrastructure
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | Alibaba access key ID | `alibaba-access-key-id` |
 | Alibaba secret key | `alibaba-secret-key` |
 | AWS access token | `aws-access-token` |
@@ -62,7 +62,7 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### Source control & CI/CD
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | Artifactory API key | `artifactory-api-key` |
 | Artifactory reference token | `artifactory-reference-token` |
 | Asana client ID | `asana-client-id` |
@@ -120,7 +120,7 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### Communication & email
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | Beamer API token | `beamer-api-token` |
 | Discord API token | `discord-api-token` |
 | Discord client ID | `discord-client-id` |
@@ -169,7 +169,7 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### Payments & finance
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | Bittrex access key | `bittrex-access-key` |
 | Bittrex secret key | `bittrex-secret-key` |
 | Coinbase access token | `coinbase-access-token` |
@@ -205,7 +205,7 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### Databases & data
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | Airtable API key | `airtable-api-key` |
 | Airtable personal access token | `airtable-personnal-access-token` |
 | Algolia API key | `algolia-api-key` |
@@ -229,7 +229,7 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### Auth & identity
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | 1Password secret key | `1password-secret-key` |
 | 1Password service account token | `1password-service-account-token` |
 | 42 Intra client secret | `intra42-client-secret` |
@@ -249,7 +249,7 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### AI & ML
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | Anthropic admin API key | `anthropic-admin-api-key` |
 | Anthropic API key | `anthropic-api-key` |
 | AWS Amazon Bedrock API key long-lived | `aws-amazon-bedrock-api-key-long-lived` |
@@ -264,7 +264,7 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### Monitoring & analytics
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | Datadog access token | `datadog-access-token` |
 | Dynatrace API token | `dynatrace-api-token` |
 | Grafana API key | `grafana-api-key` |
@@ -283,7 +283,7 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### Private keys & tokens
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | Age secret key | `age-secret-key` |
 | GCP service-account key | `gcp_key` |
 | JWT | `jwt` |
@@ -294,6 +294,6 @@ When a secret matches, the action you chose applies (see [DLP actions](/guides/d
 ### Other
 
 | Name | ID |
-|---|---|
+| --- | --- |
 | Adafruit API key | `adafruit-api-key` |
 | Generic passwords & tokens (high-entropy values) | `generic_secret` |
