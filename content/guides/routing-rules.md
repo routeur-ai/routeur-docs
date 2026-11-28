@@ -97,6 +97,10 @@ Message conditions read the text routeur.ai sends upstream, which is after DLP a
 If a DLP policy redacts or tokenizes the text a rule looks for, that rule never fires.
 Match on headers or request parameters instead, or on the replacement text.
 
+Rules read the first 64 KiB of the latest user message and of each message, and the first 128 KiB of the joined System prompt and Any message text.
+Text past that is not seen, so "not contains" can hold for text that appears later in a very long prompt.
+Lengths still count all of the text.
+
 :::params
 - name: Latest user message
   type: "contains, not contains, starts with, matches"
@@ -167,7 +171,8 @@ Request parameters are read as the caller sent them; DLP does not change them.
 The Header field takes a header name and compares its value with `equals`, `contains`, `matches`, `present` or `absent`.
 Write the name in lower case, for example `x-team`; `equals` compares the value exactly.
 Several values of one header are joined with a comma and a space.
-Credential headers are never visible to a rule: `authorization`, `proxy-authorization`, `cookie`, `x-api-key`, `api-key` and `x-goog-api-key`.
+Credential headers are never visible to a rule: `authorization`, `proxy-authorization`, `cookie`, `x-api-key`, `api-key`, `x-goog-api-key`, and any header whose name contains `auth`, `token`, `secret`, `key`, `cookie`, `session`, `signature` or `password` (for example `x-auth-token` or `x-session-id`).
+A condition on one of these headers is refused when you save.
 Headers are read as sent; DLP does not change them.
 
 ### Older prompt conditions
@@ -202,7 +207,7 @@ Variables:
   desc: Characters in `latest_user_message`.
 - name: conversation_length
   type: int
-  desc: Characters in `any_message`.
+  desc: Characters in every message's text, all of it, even past the 128 KiB `any_message` holds.
 - name: message_count
   type: int
   desc: Number of messages.
@@ -232,10 +237,10 @@ Variables:
   desc: "The `response_format` object, for example `request.response_format.type`. Empty when unset."
 - name: request.headers
   type: "map of string"
-  desc: "Headers by lower-case name, credential headers removed. Test for one with `\"x-team\" in request.headers`."
+  desc: "Headers by lower-case name, credential headers removed (see [Headers](#headers)). Test for one with `\"x-team\" in request.headers`."
 - name: request.extra
   type: map
-  desc: "Top-level request fields routeur.ai does not model, such as `metadata`. Values over 8 KiB are left out."
+  desc: "Top-level request fields routeur.ai does not model, such as `metadata`. Values over 8 KiB and fields named like credentials (as for headers) are left out."
 :::
 
 Message text is the text after DLP and prompt shields, as in [Messages](#messages).
@@ -248,7 +253,9 @@ Limits:
 - An expression is at most 4,000 characters.
 - A check holds at most 10 conditions.
 - An `in` condition lists 1 to 20 values, and each text value is at most 200 characters.
-- A regular expression is at most 500 characters.
+- A regular expression is at most 500 characters, and compiles to at most 128 steps. Large counted repeats such as `.{0,100}` cost the most; a pattern over the limit is refused when you save.
+- In an expression, the pattern given to `matches` must be a string literal.
+- Rules read at most 64 KiB of one message and 128 KiB of joined text, as in [Messages](#messages).
 - Evaluation has a cost budget; an expression that is too expensive is refused when you save.
 
 Examples:
