@@ -6,8 +6,8 @@ prev:
   href: /guides/errors
   label: Errors
 next:
-  href: /guides/request-lifecycle
-  label: Request lifecycle
+  href: /guides/agent
+  label: Install the routeur.ai Agent
 ---
 
 routeur.ai does not apply a fixed per-key requests-per-minute or tokens-per-minute cap. Throughput is governed by your **plan allowance** at the organisation level, plus **gateway backpressure** when the service is saturated.
