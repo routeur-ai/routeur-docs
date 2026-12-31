@@ -3,8 +3,8 @@ title: Request lifecycle
 description: "The four layers of a routeur.ai request: caller request, upstream request, upstream response, and caller response."
 section: Core concepts
 prev:
-  href: /guides/quickstart
-  label: Quickstart
+  href: /guides/agent
+  label: Install the routeur.ai Agent
 next:
   href: /guides/routing-rules
   label: Routing rules
